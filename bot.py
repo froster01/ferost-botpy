@@ -6,7 +6,8 @@ from discord.ext import commands
 
 load_dotenv()
 TOKEN = os.getenv("DISCORD_TOKEN")
-TEST_BOT = os.getenv("PRAYER_CHANNEL_ID")
+ROSTZZ_PRAYER = os.getenv("PRAYER_CHANNEL_ID")
+CS1101B = os.getenv("PRAYER_CHANNEL_ID_2")
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -19,6 +20,6 @@ bot = commands.Bot(command_prefix= "!", intents=intents)
 async def on_ready():
     print(f"✅ Logged in as {bot.user}")
 
-    await prayerNotifier.start_prayer_notifier(bot, [TEST_BOT], True )
+    await prayerNotifier.start_prayer_notifier(bot, [ROSTZZ_PRAYER, CS1101B ], False )
     
 bot.run(TOKEN)
